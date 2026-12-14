@@ -1,6 +1,6 @@
 # Database Design (Sprint 2 tables)
 
-Status: **proposal, pending approval.** This document designs only the tables Sprint 2 needs. Later sprints add `orders`, `executions`, `holdings`, ledger and settlement tables in their own migrations.
+Status: **approved as proposed** (recorded in ADRs 0003 and 0004). This document designs only the tables Sprint 2 needs. Later sprints add `orders`, `executions`, `holdings`, ledger and settlement tables in their own migrations.
 
 ## Principles
 

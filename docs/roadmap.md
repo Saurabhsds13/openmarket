@@ -42,8 +42,8 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 - [x] Repository hygiene: `.gitignore`, `.editorconfig`, `LICENSE`, `README.md`
 - [x] Roadmap and architecture overview
 - [x] Domain glossary and a walkthrough of an Indian equity trade
-- [x] Initial schema design for the Sprint 2 tables (proposal, pending approval)
-- [ ] Architecture decision records for the agreed decisions
+- [x] Initial schema design for the Sprint 2 tables (approved)
+- [x] Architecture decision records for the agreed decisions
 - [ ] Kiro steering files
 
 ## Prerequisites by sprint
