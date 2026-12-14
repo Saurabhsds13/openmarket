@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: "backend/**/*.{java,sql,yml,xml}"
+fileMatchPattern: "backend/**/*.{java,sql,properties,xml}"
 ---
 
 # Backend coding standards
@@ -33,6 +33,11 @@ fileMatchPattern: "backend/**/*.{java,sql,yml,xml}"
 
 - JPA entities map to Flyway-created tables. `ddl-auto=validate`.
 - Use parameterised queries only.
+
+## Configuration
+
+- Use `application.properties` (not YAML) for Spring configuration. Environment-specific files are `application-<profile>.properties`.
+- Secrets never go in these files. Read them from environment variables.
 - Map `NUMERIC` columns to `BigDecimal` with explicit `precision` and `scale`.
 
 ## Testing
