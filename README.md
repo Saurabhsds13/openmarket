@@ -31,17 +31,17 @@ A modular monolith: one Spring Boot application and one PostgreSQL schema, split
 | Sprint | Goal | Status |
 |---|---|---|
 | 1 | Foundation | In progress |
-| 2 | Investors and accounts | Planned |
-| 3 | Instruments | Planned |
-| 4 | Orders | Planned |
-| 5 | Risk checks and reservations | Planned |
-| 6 | Matching engine | Planned |
-| 7 | Trades, portfolio and P&L | Planned |
-| 8 | Double-entry ledger | Planned |
-| 9 | Clearing and T+1 settlement | Planned |
-| 10 | Frontend dashboard | Planned |
-| 11 | Market-data simulator | Planned |
-| 12 | Authentication and hardening | Planned |
+| 2 | Backend foundation, instruments and accounts | Planned |
+| 3 | Order management | Planned |
+| 4 | Risk and balance reservation | Planned |
+| 5 | Exchange simulator | Planned |
+| 6 | Portfolio and ledger | Planned |
+| 7 | Clearing and settlement | Planned |
+| 8 | Frontend | Planned |
+| 9 | Real-time simulation and observability | Planned |
+| 10 | Engineering maturity, including security | Planned |
+
+Details and agreed decisions: [docs/roadmap.md](docs/roadmap.md). Architecture: [docs/architecture/overview.md](docs/architecture/overview.md).
 
 ## License
 
