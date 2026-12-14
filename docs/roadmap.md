@@ -44,7 +44,7 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 - [x] Domain glossary and a walkthrough of an Indian equity trade
 - [x] Initial schema design for the Sprint 2 tables (approved)
 - [x] Architecture decision records for the agreed decisions
-- [ ] Kiro steering files
+- [x] Kiro steering files
 
 ## Prerequisites by sprint
 
