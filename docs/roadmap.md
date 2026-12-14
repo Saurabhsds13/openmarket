@@ -40,8 +40,8 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 ## Sprint 1 checklist
 
 - [x] Repository hygiene: `.gitignore`, `.editorconfig`, `LICENSE`, `README.md`
-- [ ] Roadmap and architecture overview (this change)
-- [ ] Domain glossary and a walkthrough of an Indian equity trade
+- [x] Roadmap and architecture overview
+- [x] Domain glossary and a walkthrough of an Indian equity trade
 - [ ] Initial schema design for the Sprint 2 tables
 - [ ] Architecture decision records for the agreed decisions
 - [ ] Kiro steering files
