@@ -8,7 +8,7 @@ inclusion: always
 
 | Area | Choice |
 |---|---|
-| Backend | Java 21, Spring Boot 3.x, Maven (single module), Spring Web, Spring Data JPA, Bean Validation |
+| Backend | Java 21, Spring Boot 4.2.x (ADR 0009), Maven (single module), Spring Web, Spring Data JPA, Bean Validation |
 | Database | PostgreSQL, Flyway. One schema, logical table ownership per module |
 | Tests | JUnit 5, Mockito, AssertJ, ArchUnit. Testcontainers once Docker is installed |
 | API docs | OpenAPI through springdoc |

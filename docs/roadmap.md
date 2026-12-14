@@ -9,7 +9,7 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 | 1 | Modular monolith. One Spring Boot application, one deployable. |
 | 2 | Single Maven module. Packages are organised by business domain. |
 | 3 | ArchUnit tests enforce module boundaries. |
-| 4 | Java 21, Spring Boot 3.x, PostgreSQL, Flyway. |
+| 4 | Java 21, Spring Boot 4.2.x (see ADR 0009), PostgreSQL, Flyway. |
 | 5 | One PostgreSQL schema. Each table is logically owned by one business module. |
 | 6 | `BigDecimal` in Java and `NUMERIC` in PostgreSQL. Never `float` or `double`. Money, prices, tick sizes and quantities have separate precision rules. |
 | 7 | Monetary values are strings in JSON. |
