@@ -1,6 +1,6 @@
 # ADR 0003: One schema, Flyway migrations, UUID keys
 
-- Status: Accepted
+- Status: Accepted. The database-specific parts are superseded by [ADR 0010](0010-use-mysql.md).
 - Date: 2026-12-11
 
 ## Context

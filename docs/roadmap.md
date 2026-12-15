@@ -9,9 +9,9 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 | 1 | Modular monolith. One Spring Boot application, one deployable. |
 | 2 | Single Maven module. Packages are organised by business domain. |
 | 3 | ArchUnit tests enforce module boundaries. |
-| 4 | Java 21, Spring Boot 4.2.x (see ADR 0009), PostgreSQL, Flyway. |
-| 5 | One PostgreSQL schema. Each table is logically owned by one business module. |
-| 6 | `BigDecimal` in Java and `NUMERIC` in PostgreSQL. Never `float` or `double`. Money, prices, tick sizes and quantities have separate precision rules. |
+| 4 | Java 21, Spring Boot 4.2.x (see ADR 0009), MySQL (ADR 0010), Flyway. |
+| 5 | One MySQL schema. Each table is logically owned by one business module. |
+| 6 | `BigDecimal` in Java and `DECIMAL` in MySQL. Never `float` or `double`. Money, prices, tick sizes and quantities have separate precision rules. |
 | 7 | Monetary values are strings in JSON. |
 | 8 | In-memory matching engine, designed for persistence, concurrency, idempotency and restart recovery. No duplicate executions. |
 | 9 | Append-only double-entry ledger. Every transaction balances. |
@@ -27,7 +27,7 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 | Sprint | Goal | Scope | Status |
 |---|---|---|---|
 | 1 | Foundation | Repository structure, business and architecture documentation, initial schema design, domain understanding | In progress |
-| 2 | Backend foundation | Java 21 and Spring Boot, Maven, PostgreSQL and Docker Compose, Flyway, health endpoint, instrument module, account module, first API and integration tests | Planned |
+| 2 | Backend foundation | Java 21 and Spring Boot, Maven, MySQL and Docker Compose, Flyway, health endpoint, instrument module, account module, first API and integration tests | Planned |
 | 3 | Order management | Order domain model, buy and sell APIs, validation, lifecycle and status transitions, idempotency foundations | Planned |
 | 4 | Risk and balance reservation | Available cash and quantity checks, reservation of funds and holdings, rejection scenarios | Planned |
 | 5 | Exchange simulator | Price-time priority, matching engine, partial fills, execution records, matching tests | Planned |
@@ -52,5 +52,6 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 |---|---|---|
 | JDK 21 | Sprint 2 | Available (`JAVA_HOME` points to `jdk-21.0.10`) |
 | Maven 3.9+ | Sprint 2 | Available (3.9.11) |
-| Docker Desktop | Sprint 2 (Compose, Testcontainers) | Not installed |
+| MySQL 8 | Sprint 2 | Available locally (8.0.46, service `MySQL80`) |
+| Docker Desktop | Sprint 2 (Compose, Testcontainers) | Not installed. Owner installs later. Compose file and Testcontainers tests are written but cannot run until then |
 | Node 20+ | Sprint 8 | Available (22.x) |

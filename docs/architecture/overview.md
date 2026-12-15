@@ -1,6 +1,6 @@
 # Architecture Overview
 
-OpenMarket is a **modular monolith**: one Spring Boot application, one PostgreSQL schema, and strict boundaries between business modules.
+OpenMarket is a **modular monolith**: one Spring Boot application, one MySQL schema, and strict boundaries between business modules.
 
 > Simulation only. Names such as NSE, BSE, demat and clearing corporation are educational references. There are no real integrations and no real money.
 
@@ -105,15 +105,15 @@ Each simplification is recorded in an architecture decision record when it is in
 
 ## Database approach
 
-- One PostgreSQL schema. Logical table ownership per module.
+- one MySQL schema. Logical table ownership per module.
 - Flyway versioned migrations in `backend/src/main/resources/db/migration`.
 - Precision (details finalised in the Sprint 1 schema design):
 
-| Value | Java type | PostgreSQL | Notes |
+| Value | Java type | MySQL | Notes |
 |---|---|---|---|
-| Money (INR) | `BigDecimal` | `NUMERIC(19,2)` | Scale 2 (paise) |
-| Price | `BigDecimal` | `NUMERIC(19,4)` | Allows finer instruments later |
-| Tick size | `BigDecimal` | `NUMERIC(9,4)` | Price must be a multiple of it |
+| Money (INR) | `BigDecimal` | `DECIMAL(19,2)` | Scale 2 (paise) |
+| Price | `BigDecimal` | `DECIMAL(19,4)` | Allows finer instruments later |
+| Tick size | `BigDecimal` | `DECIMAL(9,4)` | Price must be a multiple of it |
 | Quantity | `long` or `BigDecimal` scale 0 | `BIGINT` | Whole shares in the simulation |
 
 These values are a proposal and are confirmed in the schema design task.

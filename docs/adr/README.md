@@ -15,3 +15,4 @@ Use [template.md](template.md) for new records. Number them in order.
 | [0007](0007-simplified-t-plus-1-settlement.md) | Simplified T+1 settlement | Accepted |
 | [0008](0008-fictional-data-and-deferred-authentication.md) | Fictional data and deferred authentication | Accepted |
 | [0009](0009-spring-boot-4-2.md) | Use Spring Boot 4.2.x | Accepted |
+| [0010](0010-use-mysql.md) | Use MySQL instead of PostgreSQL | Accepted |

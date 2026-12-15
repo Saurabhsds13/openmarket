@@ -12,17 +12,17 @@ Investors, trading accounts, stocks, buy/sell orders, pre-trade risk checks, exc
 
 | Area | Stack |
 |---|---|
-| Backend | Java 21, Spring Boot, Maven, Spring Data JPA, PostgreSQL, Flyway, JUnit 5, Mockito, Testcontainers, ArchUnit |
+| Backend | Java 21, Spring Boot, Maven, Spring Data JPA, MySQL, Flyway, JUnit 5, Mockito, Testcontainers, ArchUnit |
 | Frontend | React, TypeScript, Vite, Tailwind CSS |
 | Infrastructure | Docker Compose, GitHub Actions, OpenAPI, Spring Boot Actuator |
 
 ## Architecture in one paragraph
 
-A modular monolith: one Spring Boot application and one PostgreSQL schema, split into business modules (identity, accounts, instruments, orders, risk, matching, trades, portfolio, ledger, settlement). Modules communicate only through public interfaces and events, and ArchUnit tests enforce this.
+A modular monolith: one Spring Boot application and one MySQL schema, split into business modules (identity, accounts, instruments, orders, risk, matching, trades, portfolio, ledger, settlement). Modules communicate only through public interfaces and events, and ArchUnit tests enforce this.
 
 ## Financial precision rules
 
-- `BigDecimal` in Java and `NUMERIC` in PostgreSQL. Never `float` or `double`.
+- `BigDecimal` in Java and `DECIMAL` in MySQL. Never `float` or `double`.
 - Money, prices, tick sizes and quantities each have their own precision rules.
 - Monetary values are strings in JSON.
 
