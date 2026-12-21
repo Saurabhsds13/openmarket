@@ -1,6 +1,6 @@
 ---
 inclusion: fileMatch
-fileMatchPattern: "backend/**/*.{java,sql,yml,xml}"
+fileMatchPattern: "backend/**/*.{java,sql,properties,xml}"
 ---
 
 # Backend coding standards
@@ -33,12 +33,17 @@ fileMatchPattern: "backend/**/*.{java,sql,yml,xml}"
 
 - JPA entities map to Flyway-created tables. `ddl-auto=validate`.
 - Use parameterised queries only.
-- Map `NUMERIC` columns to `BigDecimal` with explicit `precision` and `scale`.
+
+## Configuration
+
+- Use `application.properties` (not YAML) for Spring configuration. Environment-specific files are `application-<profile>.properties`.
+- Secrets never go in these files. Read them from environment variables.
+- Map `DECIMAL` columns to `BigDecimal` with explicit `precision` and `scale`.
 
 ## Testing
 
 - Unit tests with JUnit 5, Mockito and AssertJ for domain and application logic.
-- Integration tests (Testcontainers PostgreSQL) for repositories and APIs once Docker is available.
+- Integration tests (Testcontainers MySQL) for repositories and APIs once Docker is available.
 - Every feature has positive, negative and edge-case tests.
 - ArchUnit tests guard module boundaries.
 - Never report tests as passing unless they were run.
