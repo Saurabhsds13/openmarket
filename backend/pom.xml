@@ -46,6 +46,14 @@
             <artifactId>flyway-mysql</artifactId>
         </dependency>
 
+        <!-- OpenAPI spec at /v3/api-docs and Swagger UI at /swagger-ui.html.
+             Not managed by the Boot parent, so the version is pinned (3.3.0 is built on Boot 4.2.0, see ADR 0009). -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.3.0</version>
+        </dependency>
+
         <!-- JDBC driver, needed only at runtime -->
         <dependency>
             <groupId>com.mysql</groupId>
