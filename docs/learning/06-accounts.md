@@ -1,6 +1,6 @@
 # 06. Investors, trading accounts and deposits
 
-Status: **in progress.** Done: step 1 (tables, entities, repositories) and step 2 (investor registration API). Next: step 3 (open a trading account) and step 4 (deposits). Automated tests: none yet (see the testing backlog in [roadmap.md](../roadmap.md)).
+Status: **in progress.** Done: step 1 (tables, entities, repositories), step 2 (investor registration API) and step 3 (open and look up a trading account). Next: step 4 (deposits with idempotency). Automated tests: none yet (see the testing backlog in [roadmap.md](../roadmap.md)).
 
 Code: `backend/src/main/java/com/openmarket/account/`. Migrations: `V4__create_investors.sql`, `V5__create_trading_accounts.sql`, `V6__create_account_cash_transactions.sql`.
 
@@ -72,6 +72,29 @@ How errors map:
 Verified manually on a running app: 201 with `Location`, name trimmed, email lower-cased, 400 for both validation paths, 409 for a duplicate, 200 and 404 for lookups, 400 for a malformed id.
 
 How to try it: open http://localhost:8080/swagger-ui.html, expand **Investors**, and register `asha@example.com`. Use fictional data only.
+## Step 3: open a trading account
+
+```
+POST /api/v1/investors/{investorId}/accounts
+  -> AccountController
+  -> AccountService (@Transactional)   investor missing -> 404, investor not ACTIVE -> 422, else create
+  -> TradingAccountRepository          FK fk_trading_accounts_investor backs the check in the database
+  <- 201 Created, Location: /api/v1/accounts/{id}, AccountResponse (cashBalance is a string, "0.00")
+GET /api/v1/accounts/{id}              200 or 404
+```
+
+Files: `account/api/AccountController`, `AccountResponse`, `account/application/AccountService`, `account/domain/InvestorNotActiveException`, `AccountNotFoundException`, `shared/domain/BusinessRuleViolationException`, and a 422 mapping in `GlobalExceptionHandler`.
+
+Decisions:
+
+- `GET /api/v1/accounts/{id}` was moved here from step 4, so the `Location` header points at a real endpoint.
+- An investor may hold several accounts. There is no limit.
+- Opening an account has no idempotency key. A retried request creates a second empty account, which is harmless at a zero balance. Deposits, which move money, do use the key.
+- A suspended investor gets **422**, not 409. The request is valid and the state is not going to fix itself by retrying, so it is a business-rule failure.
+
+Verified manually on a running app: 201 with `Location` and `"cashBalance":"0.00"`, a second account for the same investor (201), 404 for an unknown investor and an unknown account, `GET` through the `Location` URL (200), and 422 after setting the investor to `SUSPENDED` in SQL. There is no API to suspend an investor yet.
+
+How to try it: in Swagger UI register an investor, copy the returned `id`, and call `POST /api/v1/investors/{investorId}/accounts`.
 ## Verify it yourself (step 1)
 
 ```sql
@@ -120,6 +143,13 @@ idempotency, idempotency key, replay, append-only, optimistic locking, pessimist
     201 says a resource was created, and `Location` tells the client where to fetch it. It is the standard REST contract for `POST` that creates something.
 14. **Why inject a `Clock` instead of calling `Instant.now()`?**
     A fixed or controllable clock makes time-dependent code testable and lets the simulated business day be controlled later.
+
+15. **Why 404 for an unknown investor, but 422 for a suspended one?**
+    404 means the thing you referred to does not exist. 422 means it exists and the request is understood, but a business rule forbids it. Clients handle them differently: a 404 is usually a wrong id, a 422 needs a human or a state change.
+16. **Why does a `POST` that creates something need no idempotency key here, while a deposit does?**
+    A duplicate empty account has no financial effect. A duplicate deposit moves money. Add idempotency where a repeat causes harm.
+17. **Why does the service check `investor.isActive()` when the foreign key already protects the link?**
+    The foreign key only proves the investor exists. Whether an existing investor may open an account is a business rule, so it lives in the service or domain.
 
 ## Exercise
 

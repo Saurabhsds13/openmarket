@@ -40,6 +40,8 @@ This page records the conventions and the endpoints that exist today.
 | `GET /api/v1/instruments/{symbol}` | One instrument. The symbol is case-insensitive. 404 if unknown |
 | `POST /api/v1/investors` | Register a fictional investor. 201 with a `Location` header, 400 invalid, 409 duplicate email |
 | `GET /api/v1/investors/{id}` | One investor. 404 if unknown, 400 if the id is not a UUID |
+| `POST /api/v1/investors/{investorId}/accounts` | Open a zero-balance trading account. 201 with `Location`, 404 unknown investor, 422 investor not ACTIVE |
+| `GET /api/v1/accounts/{id}` | One account with its cash balance (string). 404 if unknown |
 | `GET /actuator/health` | Health (liveness and readiness) |
 
 ## Example
@@ -85,6 +87,18 @@ Duplicate email (409):
 ```
 {"detail":"An investor with this email is already registered: asha@example.com","status":409,"title":"Conflict"}
 ```
+```
+POST /api/v1/investors/955a221b-d4a1-4332-b2d7-e2b95510426b/accounts
+
+201 Created   Location: /api/v1/accounts/c759c59d-d38e-4cdf-9e22-da5f239bfbb3
+{"id":"c759c59d-...","investorId":"955a221b-...","currency":"INR","cashBalance":"0.00","status":"ACTIVE","createdAt":"2026-12-24T10:25:30.145711Z"}
+```
+
+Suspended investor (422):
+
+```
+{"detail":"Investor 955a221b-... is SUSPENDED and cannot open an account","status":422,"title":"Business rule violated"}
+```
 ## Planned (Sprint 2)
 
-`POST /api/v1/investors/{id}/accounts`, `POST /api/v1/accounts/{id}/deposits`, `GET /api/v1/accounts/{id}`.
+`POST /api/v1/accounts/{id}/deposits` (with an `Idempotency-Key` header).

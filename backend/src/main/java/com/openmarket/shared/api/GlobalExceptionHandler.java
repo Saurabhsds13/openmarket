@@ -1,5 +1,6 @@
 package com.openmarket.shared.api;
 
+import com.openmarket.shared.domain.BusinessRuleViolationException;
 import com.openmarket.shared.domain.DuplicateResourceException;
 import com.openmarket.shared.domain.InvalidRequestException;
 import com.openmarket.shared.domain.ResourceNotFoundException;
@@ -45,6 +46,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ProblemDetail handleInvalidRequest(InvalidRequestException exception) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());
         problem.setTitle("Invalid request");
+        return problem;
+    }
+
+    @ExceptionHandler(BusinessRuleViolationException.class)
+    public ProblemDetail handleBusinessRule(BusinessRuleViolationException exception) {
+        ProblemDetail problem =
+                ProblemDetail.forStatusAndDetail(HttpStatus.UNPROCESSABLE_CONTENT, exception.getMessage());
+        problem.setTitle("Business rule violated");
         return problem;
     }
 
