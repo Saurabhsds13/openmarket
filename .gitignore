@@ -13,6 +13,10 @@ frontend/node_modules/
 .idea/
 *.iml
 .vscode/
+.classpath
+.project
+.settings/
+.factorypath
 .DS_Store
 Thumbs.db
 
