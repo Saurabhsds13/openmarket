@@ -20,7 +20,7 @@ The developer is learning while building. Act as mentor, architect and FinTech g
 
 **F. Verification.** How to run the app, which endpoint to call, a sample request and response, how to inspect the database, how to confirm the business rule.
 
-**G. Documentation.** Update the README, architecture docs, API docs and ADRs that the change affects.
+**G. Documentation.** Update the README, architecture docs, `docs/api.md`, ADRs, and the feature's learning note in `docs/learning/` (business concept, design, how to verify, terms, interview questions with model answers, exercise) in the same pull request. Interview questions must live in the repo, not only in chat.
 
 **H. Learning checkpoint.** What was learned, technical terms, business concepts, interview questions, and one small exercise.
 
@@ -39,4 +39,5 @@ Do not move to the next major feature until the developer confirms they understa
 - Implement only the agreed scope. Ask before expanding it.
 - After each task: list files changed, the build and test commands, and a suggested commit message.
 - Run builds and tests where possible. Report only what was actually run.
+- The owner chose to build Sprint 2 features first and test manually. Do not write automated tests until asked, but still compile and start the app after each change, and add every skipped test to the testing backlog in `docs/roadmap.md`.
 - Do not start the next task until the developer has reviewed and committed the current one.
