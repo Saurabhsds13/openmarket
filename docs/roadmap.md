@@ -54,7 +54,7 @@ This file is the single source of truth for sprint scope and agreed decisions. C
 - [x] Instrument module with a read-only API and seed data
 - [x] OpenAPI and Swagger UI
 - [x] Account tables, entities and repositories (step 1)
-- [ ] Investor registration API (step 2)
+- [x] Investor registration API (step 2)
 - [ ] Open a trading account (step 3)
 - [ ] Deposits with idempotency and account lookup (step 4)
 - [ ] ArchUnit module-boundary tests

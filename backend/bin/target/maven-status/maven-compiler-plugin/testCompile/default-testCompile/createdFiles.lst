@@ -1,0 +1,11 @@
+com\openmarket\instrument\api\InstrumentControllerTest.class
+com\openmarket\instrument\InstrumentApiIntegrationTests.class
+com\openmarket\instrument\application\InstrumentServiceTest.class
+com\openmarket\shared\domain\QuantityTest.class
+com\openmarket\instrument\InstrumentPersistenceTests.class
+com\openmarket\shared\domain\MoneyTest.class
+com\openmarket\DatabaseFoundationTests.class
+com\openmarket\shared\domain\PriceTest.class
+com\openmarket\shared\domain\TickSizeTest.class
+com\openmarket\instrument\domain\InstrumentTest.class
+com\openmarket\OpenMarketApplicationTests.class

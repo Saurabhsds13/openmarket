@@ -38,6 +38,8 @@ This page records the conventions and the endpoints that exist today.
 |---|---|
 | `GET /api/v1/instruments` | List instruments, sorted by symbol |
 | `GET /api/v1/instruments/{symbol}` | One instrument. The symbol is case-insensitive. 404 if unknown |
+| `POST /api/v1/investors` | Register a fictional investor. 201 with a `Location` header, 400 invalid, 409 duplicate email |
+| `GET /api/v1/investors/{id}` | One investor. 404 if unknown, 400 if the id is not a UUID |
 | `GET /actuator/health` | Health (liveness and readiness) |
 
 ## Example
@@ -63,6 +65,26 @@ GET /api/v1/instruments/NOSUCH
 {"detail":"Instrument not found: NOSUCH","status":404,"title":"Resource not found"}
 ```
 
+```
+POST /api/v1/investors
+{"fullName":"Asha Rao","email":"Asha@Example.com"}
+
+201 Created   Location: /api/v1/investors/b6b026b2-a4a7-4c49-840b-1f21e3fd7ce4
+{"id":"b6b026b2-...","fullName":"Asha Rao","email":"asha@example.com","status":"ACTIVE","createdAt":"2026-12-24T08:59:40.956425Z"}
+```
+
+Validation failure (400). The `errors` object maps each bad field to a message:
+
+```
+{"detail":"One or more fields are invalid","status":400,"title":"Validation failed",
+ "errors":{"fullName":"must not be blank","email":"must be a well-formed email address"}}
+```
+
+Duplicate email (409):
+
+```
+{"detail":"An investor with this email is already registered: asha@example.com","status":409,"title":"Conflict"}
+```
 ## Planned (Sprint 2)
 
-`POST /api/v1/investors`, `GET /api/v1/investors/{id}`, `POST /api/v1/investors/{id}/accounts`, `POST /api/v1/accounts/{id}/deposits`, `GET /api/v1/accounts/{id}`.
+`POST /api/v1/investors/{id}/accounts`, `POST /api/v1/accounts/{id}/deposits`, `GET /api/v1/accounts/{id}`.

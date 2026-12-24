@@ -1,6 +1,6 @@
 # 06. Investors, trading accounts and deposits
 
-Status: **in progress.** Step 1 (tables, entities, repositories) is written. Steps 2 to 4 (investor API, open account, deposits) are next. Automated tests: none yet.
+Status: **in progress.** Done: step 1 (tables, entities, repositories) and step 2 (investor registration API). Next: step 3 (open a trading account) and step 4 (deposits). Automated tests: none yet (see the testing backlog in [roadmap.md](../roadmap.md)).
 
 Code: `backend/src/main/java/com/openmarket/account/`. Migrations: `V4__create_investors.sql`, `V5__create_trading_accounts.sql`, `V6__create_account_cash_transactions.sql`.
 
@@ -47,6 +47,31 @@ Consistency: the balance update and the history insert happen in **one** `@Trans
 - `CashTransaction` is `@Immutable` and has no `@Version`, because rows are never updated.
 - `Investor.register(...)` trims the name, lower-cases the email, and validates both.
 
+## Step 2: investor registration API
+
+```
+POST /api/v1/investors
+  -> InvestorController   @Valid on RegisterInvestorRequest  -> 400 with field errors
+  -> InvestorService      Investor.register(...) validates and normalises; existsByEmail -> 409
+  -> saveAndFlush         UNIQUE(email) is the last guard when two requests race -> 409
+  <- 201 Created, Location header, InvestorResponse
+```
+
+Files: `account/api/InvestorController`, `RegisterInvestorRequest`, `InvestorResponse`, `account/application/InvestorService`, `account/domain/EmailAlreadyRegisteredException`, `InvestorNotFoundException`, `shared/domain/DuplicateResourceException`, `InvalidRequestException`, `shared/infrastructure/ClockConfig`, and the extended `shared/api/GlobalExceptionHandler`.
+
+How errors map:
+
+| Situation | Status | Where it is decided |
+|---|---|---|
+| Blank name, malformed email, name over 100 characters | 400, with an `errors` object | Bean Validation annotations on the request record |
+| Email that passes `@Email` but breaks the domain rule (for example `user@localhost`) | 400 | `Investor.register` throws, the service translates it to `InvalidRequestException` |
+| Email already used | 409 | `existsByEmail` check, plus the unique constraint as a backstop |
+| Unknown investor id | 404 | `InvestorNotFoundException` |
+| Id that is not a UUID | 400 | Spring's standard type-mismatch handling |
+
+Verified manually on a running app: 201 with `Location`, name trimmed, email lower-cased, 400 for both validation paths, 409 for a duplicate, 200 and 404 for lookups, 400 for a malformed id.
+
+How to try it: open http://localhost:8080/swagger-ui.html, expand **Investors**, and register `asha@example.com`. Use fictional data only.
 ## Verify it yourself (step 1)
 
 ```sql
@@ -82,6 +107,19 @@ idempotency, idempotency key, replay, append-only, optimistic locking, pessimist
    409 means the request conflicts with the current state and may succeed if retried. 422 means the request is understood but breaks a business rule, so retrying is pointless.
 8. **Why a plain `UUID` reference instead of `@ManyToOne`?**
    It keeps aggregates small and avoids loading or proxying related entities. The database foreign key still enforces integrity.
+
+9. **Why check `existsByEmail` and also rely on the unique constraint?**
+   The check gives a clear message in the normal case. But two simultaneous requests can both pass it, so the database constraint is what truly guarantees uniqueness. The service catches the constraint violation and returns the same 409.
+10. **Where should validation live: annotations, domain, or database?**
+    All three, for different reasons. Bean Validation rejects malformed input at the edge with field-level messages. The domain object protects its own invariants so it can never be built invalid. The database constraints protect the data even if application code has a bug.
+11. **Why translate `IllegalArgumentException` into `InvalidRequestException` in the service?**
+    A global mapping of every `IllegalArgumentException` to 400 would also expose messages from unrelated library errors. Translating only where we know the source keeps the response deliberate and our exception types meaningful.
+12. **What does `@Valid` do, and what happens when it fails?**
+    It triggers Bean Validation on the request body. On failure Spring throws `MethodArgumentNotValidException` before the controller method runs, and our handler turns it into a 400 problem response with an `errors` map.
+13. **Why return 201 with a `Location` header?**
+    201 says a resource was created, and `Location` tells the client where to fetch it. It is the standard REST contract for `POST` that creates something.
+14. **Why inject a `Clock` instead of calling `Instant.now()`?**
+    A fixed or controllable clock makes time-dependent code testable and lets the simulated business day be controlled later.
 
 ## Exercise
 
