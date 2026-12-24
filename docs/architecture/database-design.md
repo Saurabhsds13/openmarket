@@ -164,9 +164,12 @@ Sprint 2 seeds a few fictional instruments, for example `DEMOTECH` and `SAMPLEBA
 
 | Migration | Content |
 |---|---|
-| `V1__baseline.sql` | Enable nothing special. Marks the starting point and holds shared conventions in a comment. |
-| `V2__create_instruments.sql` | `instruments` and seed data. |
-| `V3__create_investors_and_accounts.sql` | `investors`, `trading_accounts`, `account_cash_transactions`. |
+| `V1__baseline.sql` | Baseline. Conventions in a comment. |
+| `V2__create_instruments.sql` | `instruments` table. |
+| `V3__seed_instruments.sql` | Five fictional instruments. |
+| `V4__create_investors.sql` | `investors`. |
+| `V5__create_trading_accounts.sql` | `trading_accounts`. |
+| `V6__create_account_cash_transactions.sql` | `account_cash_transactions`. |
 
 Migrations are never edited after they are merged. A change is a new, higher-numbered file.
 

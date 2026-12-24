@@ -36,8 +36,8 @@ A modular monolith: one Spring Boot application and one MySQL schema, split into
 
 | Sprint | Goal | Status |
 |---|---|---|
-| 1 | Foundation | In progress |
-| 2 | Backend foundation, instruments and accounts | Planned |
+| 1 | Foundation | Done |
+| 2 | Backend foundation, instruments and accounts | In progress |
 | 3 | Order management | Planned |
 | 4 | Risk and balance reservation | Planned |
 | 5 | Exchange simulator | Planned |
@@ -47,7 +47,7 @@ A modular monolith: one Spring Boot application and one MySQL schema, split into
 | 9 | Real-time simulation and observability | Planned |
 | 10 | Engineering maturity, including security | Planned |
 
-Details and agreed decisions: [docs/roadmap.md](docs/roadmap.md). Architecture: [docs/architecture/overview.md](docs/architecture/overview.md).
+Details and agreed decisions: [docs/roadmap.md](docs/roadmap.md). Architecture: [docs/architecture/overview.md](docs/architecture/overview.md). Learning notes with interview questions: [docs/learning](docs/learning/README.md). API reference: [docs/api.md](docs/api.md).
 
 ## License
 
